@@ -19,6 +19,19 @@ def _ev(cands, coverage=0.8, contradiction=False):
     return ev
 
 
+def test_normal_solution_never_uses_developer_ticket_text(knowledge_index):
+    """If routing is downgraded, a developer ticket must still not feed the client-safe solution."""
+    from solution.pipeline.solution_builder import build_public_solution
+
+    src = knowledge_index.by_id["T-10043"]            # developer ticket; its public follow-up sentence is technical
+    assert src.kind == "developer"
+    cand = Candidate(source=src, rrf=0.03, rerank_logit=9.0, coverage=0.8)
+    sol = build_public_solution(_ev([cand]), "sales", requires_technical=False, unclear=False)
+    text = " ".join([sol["summary"]] + sol["steps"]).lower()
+    assert "duplicate" not in text and "so-save-handler" not in text and "hf-" not in text
+    assert sol["steps"]
+
+
 def test_formula_uses_the_documented_weights():
     ev = _ev([_cand(logit=9.0)], coverage=0.5)
     b = compute_confidence(ConfidenceWeights(), ev, clarity_score=1.0, final_module="finance")

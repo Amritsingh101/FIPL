@@ -31,6 +31,11 @@ def test_short_but_specific_ticket_is_clear():
     assert c.is_clear and c.missing_information == [] and c.suggested_rewrite is None
 
 
+def test_the_word_unknown_alone_does_not_make_a_ticket_unclear():
+    c = _clarity("Supplier shows as unknown", "The supplier appears as unknown on the old month bill when I post it, FIN-AP-217 on screen")
+    assert c.is_clear and c.lack_phrases == []
+
+
 def test_clear_ticket_with_details_is_clear():
     c = _clarity("Receiving blocked", "PRC-GR-055 when receiving 108 against an order for 100, buyer confirms all 108 should be accepted")
     assert c.is_clear

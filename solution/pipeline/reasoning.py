@@ -183,9 +183,21 @@ _DISTINCTIVE_RE = re.compile(r"\b[A-Z][A-Z0-9]{2,}_[A-Z0-9_]+\b|\b[a-z]+(?:-[a-z
                              r"queue|cache|job|daemon|scheduler)\b|\bHF-\d+(?:\.\d+)+-\d+\b")
 
 
+# Markers that never belong in a client-facing answer, whatever the evidence: hotfix ids, config/table keys,
+# service names and server-side actions. Ordinary words such as "row", "session" or "service" are not in this list,
+# so text like "set First data row to 2" is not rejected.
+STRONG_TECH_RE = re.compile(
+    r"\bHF-\d|\b[A-Z][A-Z0-9]{2,}_[A-Z0-9_]+\b|\b[a-z]+(?:-[a-z]+)*-(?:worker|handler|renderer|spooler|refresher|service|"
+    r"queue|cache|job|daemon|scheduler)\b|\b(?:database|sql|hotfix|patch(?:es|ed)?|server|restart(?:ed|ing)?|deadlock|"
+    r"stack ?trace|trust store)\b", re.I)
+
+
 def leaks_developer_content(text: str, dev_sources: list[Source]) -> bool:
-    """True if text looks technical or repeats identifiers or long phrases of any developer fix."""
-    if is_technical_text(text):
+    """True if text contains strongly technical markers, or (when a developer fix is in play) looks technical,
+    or repeats identifiers or long phrases of that fix."""
+    if STRONG_TECH_RE.search(text):
+        return True
+    if dev_sources and is_technical_text(text):
         return True
     low = text.lower()
     for s in dev_sources:

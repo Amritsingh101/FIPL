@@ -129,6 +129,8 @@ class LLMClient:
         for attempt in range(attempts):
             timeout = min(s.llm_timeout_s, budget_s)
             if timeout < 1.0:
+                if attempt == 0 and entry in self._window:
+                    self._window.remove(entry)       # no call was made, so it must not count against the token limit
                 raise LLMError("budget", "not enough latency budget left for an LLM call")
             started = time.perf_counter()
             try:

@@ -25,7 +25,7 @@ LACK_RE = re.compile(
     r"(?:\b(?:don'?t|do not|didn'?t|dont|haven'?t|have not|cannot|can'?t|not able to)\s+"
     r"(?:have|know|remember|tell|say)\s+(?:the\s+|a\s+|an\s+|any\s+|which\s+|what\s+|our\s+|their\s+)?(?P<what>[^.;,!?\n]{3,60}))"
     r"|(?:\bno\s+(?P<what2>sample|example|screenshot|file|idea|details?|log|logs|copy)\b[^.;,!?\n]{0,30})"
-    r"|(?:\b(?:not sure|unsure|unknown)\b\s*(?P<what3>[^.;,!?\n]{0,40}))"
+    r"|(?:\b(?:not sure|unsure)\b\s*(?P<what3>[^.;,!?\n]{0,40}))"
     r"|(?:\bstill deciding\s+(?P<what4>[^.;,!?\n]{0,40}))",
     re.I,
 )

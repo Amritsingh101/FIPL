@@ -13,7 +13,6 @@ Developer-only text is never written to the index: only `Source.dense_text` and 
 from __future__ import annotations
 
 import json
-import logging
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -26,7 +25,6 @@ from ..utils.text import tokenize
 from .bm25 import BM25Index, source_tokens
 from .embeddings import Embedder
 
-log = logging.getLogger(__name__)
 INDEX_VERSION = 4
 
 

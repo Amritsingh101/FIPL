@@ -59,6 +59,13 @@ def test_developer_content_detection(knowledge_index):
     assert not leaks_developer_content("Ask the finance controller to approve the date in an open month.", dev)
 
 
+def test_leak_check_does_not_reject_ordinary_words_but_always_blocks_strong_markers():
+    assert not leaks_developer_content("Finance copies the upload profile and sets First data row to 2.", [])
+    assert leaks_developer_content("Restart the server and apply the patch.", [])
+    assert leaks_developer_content("Apply HF-9.2.6-044 first.", [])
+    assert leaks_developer_content("Clear the VAL_LOCK row.", [])
+
+
 def test_grounding_check():
     ev = ["The finance controller can approve reopening the closed month or agree a date in an open month."]
     assert is_grounded("Ask the finance controller to approve reopening the closed month.", ev)
@@ -150,6 +157,11 @@ def test_no_latency_budget_means_no_call(settings):
     with pytest.raises(LLMError) as e:
         LLMClient(s, client=sdk).complete("s", "u", budget_s=0.2)
     assert e.value.kind == "budget" and sdk.calls == 0
+    # a skipped call must not use up the per-minute token allowance
+    client = LLMClient(dataclasses.replace(s, llm_tpm_limit=8000), client=FakeSDK(["{}"]))
+    with pytest.raises(LLMError):
+        client.complete("s", "u", budget_s=0.2)
+    assert client._window == []
 
 
 # ---- the whole pipeline with a fake LLM -----------------------------------------------------------------------------

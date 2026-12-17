@@ -74,13 +74,21 @@ def build_public_solution(ev: Evidence, module: str, requires_technical: bool, u
         summary = f"This looks like a technical problem in the {module.replace('_', ' ')} module. It has been escalated to the technical team."
         audience = "client"
     else:
+        # Developer tickets never feed a normal solution, even when routing was downgraded: their follow-up
+        # sentences can still describe technical actions.
         summary_parts: list[str] = []
-        for cand in ev.used:
+        usable = [c for c in ev.used if c.source.kind != "developer"]
+        for cand in usable:
             s, st = _source_steps_with_summary(cand.source)
             summary_parts.append(s)
             steps.extend(st)
-        summary = summary_parts[0] if summary_parts else "No documented solution was found."
-        audience = _audience_for(ev.primary.source) if ev.primary else "support"
+        if usable:
+            summary = summary_parts[0]
+            audience = _audience_for(usable[0].source)
+        else:
+            summary = "This problem may need the technical team. No client-safe fix is documented for it."
+            steps.append("Send the ticket to functional support with the exact error message and the record reference.")
+            audience = "support"
     if unclear:
         steps.insert(0, "Ask the client for the missing information listed with this ticket before acting; treat the steps below as a likely cause only.")
     steps = _dedupe(steps)[:MAX_STEPS]
