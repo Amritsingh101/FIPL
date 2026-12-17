@@ -87,8 +87,8 @@ python scripts/run_all.py --write-submission   # also write the official submiss
 
 It builds the index, predicts on the practice inputs, checks that no non-assigned viewer can see any developer fix
 (and that the assigned developer can), evaluates, runs pytest and the official validator, then prints a PASS/FAIL
-summary. Predictions, example views for each role, metrics and logs go to `output/run/`. Until you write
-`submission/report.md`, the validator step reports that file as the only open issue.
+summary. Predictions, example views for each role, metrics and logs go to `output/run/`. The last step runs the
+official validator on `submission/` and fails (listing every problem) until `report.md` and `metrics.json` both pass it.
 
 ## Commands (run from the repository root)
 

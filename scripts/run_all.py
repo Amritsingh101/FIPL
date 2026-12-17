@@ -149,14 +149,15 @@ def main() -> int:
     # 6. validator -----------------------------------------------------------------------------------------
     step("6/6 Official submission validator")
     code, out = run([py, "validation/validate_submission.py", "--submission", "submission/", "--predictions", str(preds_path)], OUT / "validate.log")
-    problems = [ln.strip("- ").strip() for ln in out.splitlines() if ln.strip().startswith("-")]
-    only_report = bool(problems) and all("report.md" in p for p in problems)
+    problems = [ln.strip()[1:].strip() for ln in out.splitlines() if ln.strip().startswith("-")]
     if code == 0:
         record("validate_submission.py", True, out.strip().splitlines()[0])
-    elif only_report:
-        record("validate_submission.py (metrics + predictions OK)", True, "only issue: submission/report.md has not been written yet (your job)")
+    elif problems == ["submission\\report.md not found"] or problems == ["submission/report.md not found"]:
+        record("validate_submission.py", False, "report.md has not been written yet (metrics.json and predictions are fine)")
     else:
-        record("validate_submission.py", False, "; ".join(problems[:3]))
+        record("validate_submission.py", False, f"{len(problems)} problem(s), see output/run/validate.log")
+        for p in problems[:20]:
+            print(f"      - {p}")
 
     # summary --------------------------------------------------------------------------------------------------
     print("\n================ SUMMARY ================")

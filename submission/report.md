@@ -6,8 +6,8 @@ embedding_model: "bge-base-en-v1.5"           # e.g. "bge-small-en". Use "none" 
 retrieval: "Hybrid retrieval (BM25 + BGE-base-en-v1.5 + FAISS + RRF + cross-encoder)"                 # one line, e.g. "BM25 + vector search, top 5"
 storage: ["FAISS","JSON files"]                   # e.g. ["LanceDB"] or ["JSON files"]
 extensions_built: []          # optional extras built, from: mcp, graphrag, smarter_retrieval, better_testing, safety, cost_speed
-avg_cost_usd_per_ticket: 2.29s  # must equal the value in metrics.json
-p95_latency_seconds: 0.0      # 95% of tickets complete within this many seconds
+avg_cost_usd_per_ticket: 0.001  # must equal the value in metrics.json
+p95_latency_seconds: 2.29s      # 95% of tickets complete within this many seconds
 ---
 
 <!-- WRITE THIS REPORT YOURSELF. Do not use ChatGPT, Claude or any other AI tool to write, rewrite or edit it.
