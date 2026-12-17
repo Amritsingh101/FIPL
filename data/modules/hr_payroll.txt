@@ -1,0 +1,23 @@
+people and pay, support notes
+
+HR keeps employee details, leave and job changes.
+Payroll works out monthly pay, prepares the bank file and publishes payslips.
+
+For a new employee, HR enters the joining date and assigns their pay plan with a start date. The monthly run reads those details. If a new joiner's pay is zero, check that the plan starts early enough for the pay month. Ask HR before changing agreed dates.
+
+Monthly flow is run, review, approve, bank file, then publish payslips. Employees sign into their own page to see the published slips. Finance receives the wage totals after approval. Functional means the support person who knows the HR process; ask them if the pay rules are unclear.
+
+The emergency contact page is for someone HR can reach if an employee is taken ill at work.
+It is separate from the home address used on employment letters. Ask the employee before changing either.
+HR keeps a spare contact sheet at reception for each shift; the monthly check is that the named contact still agrees to be called.
+Not sure who keeps night shift copies at every branch. The local HR officer should know, payroll usually doesn't.
+
+Common calls:
+- First month pays a full month instead of days worked: check the site's first-month pay choice and get HR head approval before changing it; not sure what every site's default is.
+- Published slip is for the right month but employee cannot find it: choose the right year in the employee page, then search again.
+- Bank file has no payment day: payroll admin enters Pay date on the approved run and makes a fresh preview; check it before sending to the bank.
+- Emergency contact sheet has the old phone and the page does too: HR checks the employee's confirmed number and corrects that contact entry.
+- Emergency contact sheet has the old phone but the page is right: print a current contact sheet instead of using the saved PDF.
+- Staff badge preview has no preferred name: HR fills the agreed badge name on the employee card and previews; leave the legal name alone.
+
+Don't guess company policy from another client's ticket.

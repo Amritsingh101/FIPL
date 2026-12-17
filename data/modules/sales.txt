@@ -1,0 +1,23 @@
+sales desk notes, rough
+
+Sales records what a customer orders and what we charge them.
+It follows an order through delivery, billing and the customer's payment.
+
+Start with the order and its customer. The credit check compares what the customer owes with the amount they are allowed to owe. If that check blocks an order, ask the credit controller to review it. This is the person allowed to approve extra credit.
+
+Next make a delivery; inventory checks the free stock in the chosen store. After delivery, make the customer bill. Some bills need a government invoice number before they can be sent. Payments are recorded in finance and matched to these bills. Don't assume the sales screen is the cause of every delivery problem.
+
+Quotes are offers while the customer is deciding, so don't book a van just because a quote has a date on it.
+The call-back pad is for promised phone calls. Sales assistants check it after lunch, especially when the order owner is away.
+The order owner is the person following up with the customer; ask the branch sales lead who covers holidays, not sure every branch shares work the same way.
+At month end the desk puts unsigned paper quotes in a separate folder from confirmed orders, ready for the next customer call.
+
+Usual small fixes:
+- New rate does not appear: sales admin checks the price list start and end dates and corrects a confirmed date mistake.
+- Customer copy hides the discount: sales admin turns on Show discount in that customer's print choices and previews one bill.
+- Delivery note has no contact number: fill the delivery contact on the order, then print the note again.
+- Packing message missing from the picking copy: add the agreed instruction to Warehouse message on the draft order and preview the picking copy.
+- Packing message missing from the customer copy: use Customer message for the agreed customer wording; Warehouse message only goes to stores.
+- Quote copy has no named salesperson: select the agreed owner on the quote header and preview; changing the owner does not approve the quoted prices.
+
+Not sure which price list a client agreed to use. Ask functional, the business support person, if the admin cannot confirm it. Never pick a price for them.

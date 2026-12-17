@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+index/
+storage/indexes/*
+!storage/indexes/.gitkeep
+output/
+.pytest_cache/
+*.log
+predictions*.jsonl
+my_tickets.jsonl

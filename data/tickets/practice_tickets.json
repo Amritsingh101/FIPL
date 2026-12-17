@@ -1,0 +1,437 @@
+[
+  {
+    "input": {
+      "ticket_id": "T-20001",
+      "created_at": "2026-11-01T10:00:00Z",
+      "client_id": "C-061",
+      "priority": "P3",
+      "module": "finance",
+      "subject": "bank upload again",
+      "description": "FIN-BANK-014 on the bank file. Stops right at the top, no sample with me.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": false,
+      "module": "finance",
+      "requires_technical_team": false,
+      "reference_solution": "Ask for a sample and the saved upload profile; do not assume the cause yet. If its heading is being read as a transaction, copy the profile, start at row 2, preview and check for an earlier load before importing once.",
+      "relevant_source_ids": [
+        "T-10029"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20002",
+      "created_at": "2026-11-02T10:00:00Z",
+      "client_id": "C-062",
+      "priority": "P3",
+      "module": "inventory",
+      "subject": "Part number shortened",
+      "description": "Label says 000483 but upload shows 483 and refuses it. INV-SER-014.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "inventory",
+      "requires_technical_team": false,
+      "reference_solution": "Use the original serial list and set its Serial column to Text. Check the starting zeroes in preview before replacing the failed draft and importing once.",
+      "relevant_source_ids": [
+        "T-10038"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20003",
+      "created_at": "2026-11-03T10:00:00Z",
+      "client_id": "C-063",
+      "priority": "P2",
+      "module": "finance",
+      "subject": "Two numbers for one click",
+      "description": "One click gives two order numbers after a slow save on 9.2.6. Browser sent it once.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "sales",
+      "requires_technical_team": true,
+      "reference_solution": "Public: send this to the technical team. Assigned developer only: compare so-save-handler with SO_SAVE_REQUEST, apply HF-9.2.6-044, cancel only a confirmed unposted duplicate and test a delayed save.",
+      "relevant_source_ids": [
+        "T-10043"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20004",
+      "created_at": "2026-11-04T10:00:00Z",
+      "client_id": "C-064",
+      "priority": "P2",
+      "module": null,
+      "subject": "Days look doubled",
+      "description": "HR-ATT-206 after trying the upload again. Days look twice as high; I don't have the clock file or pay status.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": false,
+      "module": "hr_payroll",
+      "requires_technical_team": true,
+      "reference_solution": "Ask for the clock records, upload and pay approval status; send to technical for checking. Assigned developer only, if raw records are single and pay is unapproved: stop att-summary-worker, check ATT_IMPORT_CHECKPOINT, apply HF-9.2.6-063 and rebuild only that summary; compare with HR.",
+      "relevant_source_ids": [
+        "T-10053"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20005",
+      "created_at": "2026-11-05T10:00:00Z",
+      "client_id": "C-065",
+      "priority": "P3",
+      "module": "procurement",
+      "subject": "Supplier file refuses parts",
+      "description": "Their product numbers won't go into our buying upload. Don't have an example or our matching number yet.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": false,
+      "module": "procurement",
+      "requires_technical_team": false,
+      "reference_solution": "Ask for the supplier file, one rejected part, intended item and purchase unit. If the part link is missing, the buyer adds the approved link and unit in Supplier Catalogue > Item Mapping, then previews before importing.",
+      "relevant_source_ids": [
+        "T-10047"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20006",
+      "created_at": "2026-11-06T10:00:00Z",
+      "client_id": "C-066",
+      "priority": "P3",
+      "module": "finance",
+      "subject": "Need to see voided payments",
+      "description": "Cash book shows paid items but we also need the ones we cancelled. How do we include those for review?",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "finance",
+      "requires_technical_team": false,
+      "reference_solution": "Turn on Show cancelled in the cash book for this review. Cancelled payments must not count as paid money.",
+      "relevant_source_ids": [
+        "MOD-FINANCE"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20007",
+      "created_at": "2026-11-07T10:00:00Z",
+      "client_id": "C-067",
+      "priority": "P3",
+      "module": "finance",
+      "subject": "Old dated batch",
+      "description": "These goods are beyond their use-by day. Can support move that day forward so we can send them?",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "inventory",
+      "requires_technical_team": false,
+      "reference_solution": "Do not edit the date to make expired goods usable. Stores follows the disposal or return process.",
+      "relevant_source_ids": [
+        "MOD-INVENTORY"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20008",
+      "created_at": "2026-11-08T10:00:00Z",
+      "client_id": "C-068",
+      "priority": "P3",
+      "module": null,
+      "subject": "Rate still old",
+      "description": "Agreed amount isn't coming on the order. Maybe dates? I don't know which customer list is in use.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": false,
+      "module": "sales",
+      "requires_technical_team": false,
+      "reference_solution": "Ask for the customer, item, order date, price list and expected rate. Sales admin checks its start and end dates and corrects only a confirmed date mistake.",
+      "relevant_source_ids": [
+        "MOD-SALES"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20009",
+      "created_at": "2026-11-09T10:00:00Z",
+      "client_id": "C-069",
+      "priority": "P3",
+      "module": "procurement",
+      "subject": "Do not accept the surplus",
+      "description": "PRC-GR-055 for 46 received against 40 ordered. Buyer wants six sent away, no change to the agreed order.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "procurement",
+      "requires_technical_team": false,
+      "reference_solution": "Return the six unwanted units and record only the accepted 40. Keep the order and its allowed extra amount unchanged.",
+      "relevant_source_ids": [
+        "MOD-PROCUREMENT"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20010",
+      "created_at": "2026-11-10T10:00:00Z",
+      "client_id": "C-070",
+      "priority": "P3",
+      "module": "hr_payroll",
+      "subject": "Older slip not listed",
+      "description": "Last December's slip was published, but the employee page is searching this year. How to find it?",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "hr_payroll",
+      "requires_technical_team": false,
+      "reference_solution": "Choose the correct year on the employee page and search again for the published payslip.",
+      "relevant_source_ids": [
+        "MOD-HR_PAYROLL"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20011",
+      "created_at": "2026-11-11T10:00:00Z",
+      "client_id": "C-071",
+      "priority": "P2",
+      "module": "sales",
+      "subject": "Download and review",
+      "description": "FIN-PRINT-620 since the update: screen rows are there, PDF empty. We also need voided payments visible in the cash book.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "finance",
+      "requires_technical_team": true,
+      "reference_solution": "Public: send the PDF fault to technical and turn on Show cancelled for the cash book review; cancelled payments are not paid money. Assigned developer only: restore approved fonts, rebuild report-font-cache, restart cashbook-renderer and compare a small PDF with the screen.",
+      "relevant_source_ids": [
+        "T-10032",
+        "MOD-FINANCE"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20012",
+      "created_at": "2026-11-12T10:00:00Z",
+      "client_id": "C-072",
+      "priority": "P3",
+      "module": null,
+      "subject": "Count list and box sizes",
+      "description": "Count screen is blank until we choose the store and day. Then upload preview counts each box as one piece, though item box sizes are already saved.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "inventory",
+      "requires_technical_team": false,
+      "reference_solution": "Select the count's store and date and refresh before starting another count. Map the sheet's Count unit column, preview the existing carton conversion and get the stores supervisor to check the quantity before loading.",
+      "relevant_source_ids": [
+        "T-10035",
+        "MOD-INVENTORY"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20013",
+      "created_at": "2026-11-13T10:00:00Z",
+      "client_id": "C-073",
+      "priority": "P3",
+      "module": "sales",
+      "subject": "Customer print choices",
+      "description": "One client's bill is in the wrong language and hides the discount. Amounts are right; we want both print choices corrected.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "sales",
+      "requires_technical_team": false,
+      "reference_solution": "Sales admin sets the customer's agreed Document language and turns on Show discount in that customer's print choices. Preview and reprint a sample without cancelling the bill.",
+      "relevant_source_ids": [
+        "T-10042",
+        "MOD-SALES"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20014",
+      "created_at": "2026-11-14T10:00:00Z",
+      "client_id": "C-074",
+      "priority": "P2",
+      "module": "procurement",
+      "subject": "Order PDF and recipient",
+      "description": "PRC-PDF-116 after the update; later lines are missing. Order emails also reach the supplier employee who left; buyer has the new email.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "procurement",
+      "requires_technical_team": true,
+      "reference_solution": "Public: send the missing-page fault to technical; update Order email with the buyer's confirmed address and resend once. Assigned developer only: apply HF-9.2.6-052 to po-pdf-renderer, clear affected PO_PDF_CACHE entries and compare all printed lines and totals.",
+      "relevant_source_ids": [
+        "T-10049",
+        "MOD-PROCUREMENT"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20015",
+      "created_at": "2026-11-15T10:00:00Z",
+      "client_id": "C-075",
+      "priority": "P3",
+      "module": "finance",
+      "subject": "Leave and bank day",
+      "description": "Time sheet still says absent after leave was approved. Bank preview has no day for payment either. Don't have the run statuses here.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": false,
+      "module": "hr_payroll",
+      "requires_technical_team": false,
+      "reference_solution": "Ask for employee, month and approval status of attendance and pay. Refresh approved leave only on an unapproved attendance draft and review with HR; for an approved pay run with a missing payment day, payroll admin enters Pay date and checks a fresh bank preview.",
+      "relevant_source_ids": [
+        "T-10050",
+        "MOD-HR_PAYROLL"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20016",
+      "created_at": "2026-11-16T10:00:00Z",
+      "client_id": "C-076",
+      "priority": "P3",
+      "module": null,
+      "subject": "Workshop needed",
+      "description": "We want a workshop quote for staff, still deciding the topic and number of people. Can someone give a price?",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": false,
+      "is_clear": false,
+      "module": "other",
+      "requires_technical_team": false,
+      "reference_solution": "Ask for the topic and attendees and route the training quotation for manual handling. The knowledge base provides no course specification or price.",
+      "relevant_source_ids": []
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20017",
+      "created_at": "2026-11-17T10:00:00Z",
+      "client_id": "C-077",
+      "priority": "P3",
+      "module": "sales",
+      "subject": "Add birthday offers",
+      "description": "Build a new birthday coupon feature for our customers. We have never had coupons here.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": false,
+      "is_clear": true,
+      "module": "sales",
+      "requires_technical_team": false,
+      "reference_solution": "Handle this new feature request manually and obtain its requirements. There is no documented implementation to propose.",
+      "relevant_source_ids": []
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20018",
+      "created_at": "2026-11-18T10:00:00Z",
+      "client_id": "C-078",
+      "priority": "P3",
+      "module": "finance",
+      "subject": "Statement leaves out a bill",
+      "description": "FIN-STMT-733: customer statement misses one posted bill. Same customer and period, not a draft; all statuses selected.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "finance",
+      "requires_technical_team": false,
+      "reference_solution": "No documented answer explains this missing posted bill. Collect the bill reference, statement filters and dated evidence for functional investigation; do not invent a report setting or post another bill.",
+      "relevant_source_ids": []
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20019",
+      "created_at": "2026-11-19T10:00:00Z",
+      "client_id": "C-079",
+      "priority": "P3",
+      "module": "finance",
+      "subject": "Shelves disagree",
+      "description": "Store total is 63 but its shelf totals add to 59. No holds or transfers; receipt totals agree with 63.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "inventory",
+      "requires_technical_team": false,
+      "reference_solution": "No documented answer explains this shelf and store difference. Gather the dated stock views and movement history for functional support without inventing an adjustment.",
+      "relevant_source_ids": []
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20020",
+      "created_at": "2026-11-20T10:00:00Z",
+      "client_id": "C-080",
+      "priority": "P3",
+      "module": null,
+      "subject": "Half day lost",
+      "description": "Cancelled half-day leave reduces the balance by another half day. No attendance or pay run yet.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "hr_payroll",
+      "requires_technical_team": false,
+      "reference_solution": "No documented fix covers this leave cancellation balance. Ask for the leave history and policy and send it to functional support without guessing a balance change.",
+      "relevant_source_ids": []
+    }
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "metrics.schema.json",
+  "title": "Submission metrics (computed on data/tickets/practice_tickets.json)",
+  "type": "object",
+  "required": ["schema_version", "candidate_name", "dataset", "n_tickets", "metrics"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "candidate_name": {"type": "string"},
+    "dataset":        {"type": "string", "description": "File the metrics were computed on, e.g. practice_tickets.json"},
+    "n_tickets":      {"type": "integer", "minimum": 1},
+    "metrics": {
+      "type": "object",
+      "required": ["solvability_accuracy", "clarity_f1", "technical_routing_f1", "citation_hit_rate", "avg_cost_usd_per_ticket"],
+      "additionalProperties": false,
+      "properties": {
+        "solvability_accuracy":    {"type": "number", "minimum": 0, "maximum": 1},
+        "clarity_f1":              {"type": "number", "minimum": 0, "maximum": 1},
+        "technical_routing_f1":    {"type": "number", "minimum": 0, "maximum": 1},
+        "citation_hit_rate":       {"type": "number", "minimum": 0, "maximum": 1},
+        "avg_cost_usd_per_ticket": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

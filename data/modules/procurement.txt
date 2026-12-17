@@ -1,0 +1,23 @@
+buying team notes, not the full manual
+
+Procurement is the buying part of the system.
+It records what we order from suppliers, what arrives and what we still owe them.
+
+A buyer makes a purchase order, a request to buy goods. Someone approves it before it goes to the supplier. Check the approval history if it is waiting; that page shows whose turn it is. Then stores record the goods receipt, meaning what actually arrived. Posting confirms it and adds stock in inventory.
+
+The supplier bill is checked against the order and receipt before finance pays. If the counts disagree, ask the buyer and stores to check the actual goods. Don't change a count just to get the bill through.
+
+Before an order, buyers may send quote requests to several suppliers. That page asks for prices; it does not confirm a purchase.
+Internal notes on a quote request stay with the buying team, while supplier messages go on the outgoing copy.
+The buyer keeps sample approvals with the paper quote folder; support doesn't decide whether a sample is good enough.
+Not sure how small branches file declined quotes. Ask the purchasing assistant for the folder location before chasing the supplier again.
+
+Common calls:
+- Approver has the task and can open it but has not acted: ask the buyer to follow up with that person; no approval rule change is needed.
+- Supplier sent extra goods that buyer refuses: return the extra and record only the accepted amount; leave the order and allowed extra amount unchanged.
+- Order email still goes to a departed supplier contact: update Order email on the supplier record with the buyer's confirmed address, then resend once.
+- Quote request copy misses the buyer's message: put the agreed wording in Supplier message rather than Internal note, then preview the outgoing copy.
+- Quote request copy shows yesterday's message while the screen is right: make a fresh preview from the current request instead of opening the saved attachment.
+- Quote comparison mixes different pack sizes: show each supplier's quoted pack beside its price before the buyer compares; don't pick a winner from the smallest number alone.
+
+Ask functional, our business support person, when unsure about an approval or accepted quantity. These notes don't cover new supplier portals.

@@ -1,0 +1,22 @@
+inventory notes, from stores support
+
+Inventory tells us how much stock we have and where it is.
+It records goods arriving, goods leaving and goods moving between stores.
+
+Receiving flow: buying staff enter a goods receipt, meaning a record of what arrived. Stock only increases after that record is posted, which means confirmed in the system. Sending flow: a sales delivery uses stock from its chosen store. Some stock can be reserved, meaning kept aside for another order, so stock on the shelf is not always free to use.
+
+At month end the stock value run works out what stock is worth and passes the total to finance. Finance should wait for that run before closing the month. Not sure how long every site's run takes; ask functional, our business support person.
+
+Tool loans are for reusable equipment handed to staff, separate from goods sold to customers.
+The loan card carries the borrower's name; the shift lead keeps paper signatures when staff collect tools away from the desk.
+At month end stores puts damaged empty crates beside the returns cage so the next shift doesn't use them for fresh picking.
+Not sure who counts spare crates at smaller branches; ask the stores supervisor rather than using item stock totals.
+
+Common calls:
+- Delivery points to the old store: choose the agreed shipping store and check free stock there before trying again.
+- Item is past its use-by date: stores must follow the disposal or return process; support must not make it usable by editing that date.
+- Count page looks empty: select the count's store and count date, then refresh before starting a new count.
+- Stock value screen says Waiting: another run is ahead of it, so wait rather than starting another copy.
+- Tool loan looks overdue because the due-back day was typed wrong: storekeeper checks the agreed lending period and corrects that day on the loan card.
+- Tool loan looks overdue although the tool is back: storekeeper records the actual hand-back after checking the tool is in the cupboard.
+- Shelf label letters are too small: choose the large-letter layout and preview one label before printing a batch; leave the item code and pack details unchanged.

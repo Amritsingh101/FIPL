@@ -1,0 +1,23 @@
+finance notes, support desk
+
+Finance keeps track of money coming in and going out.
+It also checks the totals before a month is closed. Bills from buying and wages from payroll end up here.
+
+Supplier bill flow: enter the bill, check the date, approve it, then pay it. A bill dated in a closed month needs the finance controller to approve reopening that month, or an agreed date in an open month. Never change dates just to get past a message.
+
+Money received from customers has to be matched to their unpaid bills. Month end comes after stock values are ready; check the totals before closing the month. Ask functional if the totals still differ. Functional means the support person who knows the business process.
+
+The petty cash page is for small office purchases paid from the cash tin, rather than supplier bills waiting for bank payment.
+Reception keeps the paper voucher book; ask the office cashier for the book number if someone brings a loose receipt.
+At month end the cashier puts unused numbered vouchers in a separate envelope, with the last used number written outside.
+There is an old wide voucher layout for long reasons. Not sure which branches still have it, ask functional before promising it.
+
+Problems we keep seeing:
+- Cash book misses cancelled payments: turn on Show cancelled if the user wants to review them; they do not count as paid money.
+- Payment draft cannot continue without a date: enter the planned payment date, then ask the payment approver to review it.
+- Need balances moved into a new year: arrange a session with the functional team lead and finance head; these notes have no steps for that job.
+- Petty cash voucher preview cuts off the reason: choose the wide voucher layout and preview again; keep the saved reason as entered.
+- Petty cash voucher preview has an empty reason: claimant fills the draft's reason box from their receipt, then previews again.
+- Expense claim returned without explanation: reviewer adds a return comment before sending it back; claimant should not submit another claim for the same expense.
+
+Not sure about older screens. Get the bill number and a screenshot before changing anything.

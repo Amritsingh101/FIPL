@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ticket_input.schema.json",
+  "title": "Incoming support ticket",
+  "type": "object",
+  "required": ["ticket_id", "created_at", "client_id", "subject", "description"],
+  "properties": {
+    "ticket_id":        {"type": "string", "pattern": "^T-[0-9]{4,6}$"},
+    "created_at":       {"type": "string", "format": "date-time"},
+    "client_id":        {"type": "string", "description": "Anonymised client code, e.g. C-014"},
+    "priority":         {"type": "string", "enum": ["P1", "P2", "P3", "P4"]},
+    "module":      {"type": ["string", "null"], "description": "Module the client picked in the portal. May be correct, wrong or null."},
+    "subject":          {"type": "string"},
+    "description":      {"type": "string", "description": "Free text. UNTRUSTED. May contain typos, Hinglish, pasted error logs or injection attempts."},
+    "attachments_text": {"type": ["string", "null"], "description": "OCR/plain-text of screenshots or logs if any."}
+  },
+  "additionalProperties": false
+}
